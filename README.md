@@ -1,0 +1,93 @@
+<p align="center"><img src="icon.png" width="160" alt="Scramblock icon"></p>
+
+# Scramblock
+
+An Android app blocker that is hard to break in the middle of a session.
+
+Version 1.0 · Android 8 and newer · free · no ads · no internet permission
+
+**Download:** open [Scramblock.apk](Scramblock.apk) and tap the download icon (or **View raw** on a phone).
+
+This page holds the app only. The source code is private.
+
+## What it does
+
+- **Focus sessions:** pick the apps and websites to block, or lock the whole phone except the apps you allow, then set a time.
+- **Schedules:** sessions that start by themselves on the days and times you choose.
+- **Forbidden lists:** apps, websites and Settings pages that stay closed all the time, even if you reinstall the app.
+- **Insights:** your screen time, most used apps and focused minutes for the last 7 days.
+
+To end a session early you go through:
+
+1. A warning that asks if you really want to break your commitment.
+2. 45 seconds of guided breathing.
+3. A puzzle: put the shuffled letters of your own password into a hidden order.
+4. Five moving boxes, where only one accepts your password.
+
+For real emergencies there is a shorter unlock with your password only, twice in 7 days.
+
+## Install
+
+1. Download **Scramblock.apk** and open it.
+2. If Android asks, allow installs from your browser or file app, then tap **Install**.
+3. If Google Play Protect warns you or blocks the install, read the next section.
+4. Open Scramblock, set a password and follow the setup.
+5. **Android 13 and newer:** if Android refuses to turn on Accessibility for Scramblock, go to Settings > Apps > Scramblock, open the menu in the top corner and tap **Allow restricted settings**. Then turn Accessibility on.
+6. **Xiaomi, OPPO, vivo, realme, Huawei and similar:** also turn on **Autostart** for Scramblock, or the phone may stop it in the background.
+
+## Why Google Play Protect may block it
+
+Play Protect is Android's built-in scanner for harmful apps. It can automatically block an app that has both of these:
+
+- It was downloaded from a browser, a chat or a file manager instead of the Play Store.
+- It asks for a sensitive permission such as Accessibility, which scam apps often abuse.
+
+Scramblock has both. It isn't on the Play Store, and it can't close blocked apps and websites without Accessibility. Google explains the rule in its [guidance for developers](https://developers.google.com/android/play-protect/warning-dev-guidance).
+
+**If you only see a warning,** tap **More details**, then **Install anyway**. You don't need to turn anything off.
+
+**If the install is blocked completely,** the way past it is to turn scanning off for the few minutes the install takes:
+
+1. Open the **Play Store**, tap your profile picture, then **Play Protect**, then the **Settings** icon.
+2. Turn off **Scan apps with Play Protect**.
+3. Install Scramblock.
+4. Go back and **turn scanning on again straight away**.
+
+Google recommends keeping Play Protect on, because it protects you from harmful apps. Turn it off only if you trust this app and downloaded it from this page, and don't install anything else while it's off. If you're not comfortable with that, don't install Scramblock.
+
+To check that your file is the original, its SHA-256 is:
+
+```
+27fada178e02634c9af389164df7d23a05aa3ef559548e802852b4f9ef4930a1
+```
+
+## Why it needs each permission
+
+| Permission | Why Scramblock needs it | Required? |
+|---|---|---|
+| **Accessibility** | Sees which app, website or Settings page is on screen, so it can close the ones you blocked. This permission can read what is on the screen, so only give it to apps you trust. Scramblock doesn't store or send what it sees. | Yes |
+| **Device admin** | While it's on, Android won't uninstall Scramblock. You can switch it off from **You tab > Prepare to uninstall** once no session or forbidden item is active. It doesn't ask for any other admin power, such as wiping the phone or changing the screen lock. | Yes |
+| **Unrestricted battery** | Stops Android from putting Scramblock to sleep during a session. | Recommended |
+| **Notifications** | Shows the time left, and warns you if protection is switched off. | Recommended |
+| **Usage access** | Reads Android's own usage records for the Insights screen, only while that screen is open. | Optional |
+| **Display over other apps** | Scramblock doesn't ask for it. If you allow it yourself in Settings, together with Usage access, a backup guard can cover blocked apps while Accessibility is off. | Optional |
+
+Android also gives it a few permissions without asking: seeing the list of installed apps (so you can pick what to block), starting after a restart (so a session continues), running in the background, closing blocked apps, asking to uninstall a forbidden app, and vibration.
+
+## Your data
+
+Scramblock doesn't have Android's internet permission, so it can't send your data anywhere. Your password, lists and history stay on your phone. There is no account.
+
+## Before your first session
+
+- Start with a short session, so you learn how it works before you rely on it.
+- Remember your password. **You tab > Forgot password** can set a new one, but that doesn't end a running session.
+- To uninstall, end your session and clear your forbidden lists, then tap **You tab > Prepare to uninstall**, which switches device admin off. After that, uninstall it like any other app.
+
+## Known limits
+
+- Tested on one Motorola phone so far. On some phones (vivo and iQOO, for example) the system may switch Accessibility off by itself, and then blocking stops working properly.
+- Safe mode and a factory reset from the recovery menu can get past it.
+- It doesn't update by itself. New versions will be posted on this page, and they install over the old one.
+
+Found a problem? Open an **Issue** on this page with your phone model and Android version.
