@@ -14,15 +14,15 @@ This page holds the app only. The source code is private.
 
 - **Focus sessions:** pick the apps and websites to block, or lock the whole phone except the apps you allow, then set a time.
 - **Schedules:** sessions that start by themselves on the days and times you choose.
-- **Forbidden lists:** apps, websites and Settings pages that stay closed all the time, even if you reinstall the app.
-- **Insights:** your screen time, most used apps and focused minutes for the last 7 days.
+- **Forbidden lists:** apps, websites and Settings pages that stay closed all the time, even if you reinstall the app. Removing one takes the password puzzle below twice, and for an app you also type 6 nonsense words exactly. There's also 1 emergency removal per 30 days for each list.
+- **Insights:** line charts of your screen time, focused minutes and urges blocked for the last 7 days, and your most used apps. An app's time stays even after you uninstall it.
 
 To end a session early you go through:
 
 1. A warning that asks if you really want to break your commitment.
 2. 45 seconds of guided breathing.
 3. A puzzle: put the shuffled letters of your own password into a hidden order.
-4. Five moving boxes, where only one accepts your password.
+4. Ten moving boxes, where only one accepts your password. It stays the same box until you find it, so trying them one by one always works.
 
 For real emergencies there is a shorter unlock with your password only, twice in 7 days.
 
@@ -58,7 +58,7 @@ Google recommends keeping Play Protect on, because it protects you from harmful 
 To check that your file is the original, its SHA-256 is:
 
 ```
-27fada178e02634c9af389164df7d23a05aa3ef559548e802852b4f9ef4930a1
+8682e0637b65f806ba835bd1e41f0f52e62360e4c8c1e8a5dae32c00aa2303c6
 ```
 
 ## Why it needs each permission
@@ -69,25 +69,32 @@ To check that your file is the original, its SHA-256 is:
 | **Device admin** | While it's on, Android won't uninstall Scramblock. You can switch it off from **You tab > Prepare to uninstall** once no session or forbidden item is active. It doesn't ask for any other admin power, such as wiping the phone or changing the screen lock. | Yes |
 | **Unrestricted battery** | Stops Android from putting Scramblock to sleep during a session. | Recommended |
 | **Notifications** | Shows the time left, and warns you if protection is switched off. | Recommended |
-| **Usage access** | Reads Android's own usage records for the Insights screen, only while that screen is open. | Optional |
+| **Usage access** | Reads Android's own usage records for Insights. Scramblock keeps a daily total per app on the phone, read when Insights opens, once a day without waking the phone, and when an uninstall prompt appears. | Optional |
 | **Display over other apps** | Scramblock doesn't ask for it. If you allow it yourself in Settings, together with Usage access, a backup guard can cover blocked apps while Accessibility is off. | Optional |
 
 Android also gives it a few permissions without asking: seeing the list of installed apps (so you can pick what to block), starting after a restart (so a session continues), running in the background, closing blocked apps, asking to uninstall a forbidden app, and vibration.
 
 ## Your data
 
-Scramblock doesn't have Android's internet permission, so it can't send your data anywhere. Your password, lists and history stay on your phone. There is no account.
+Scramblock doesn't have Android's internet permission, so it can't send your data anywhere. Your password, lists and history stay on your phone, including your screen time per app and day if you allow Usage access. **Insights > Clear usage data** deletes that screen time after you type your password; your streak and focus stats stay. There is no account.
+
+## Typing steps
+
+The hard uninstall and removing a forbidden app ask you to type nonsense text exactly. Every character is on a normal phone keyboard. Suggestions, autocorrect and automatic capitals are switched off, pasting is blocked, and a curly apostrophe counts the same as a straight one.
 
 ## Before your first session
 
 - Start with a short session, so you learn how it works before you rely on it.
+- Keep your password short and simple, and don't use one you use anywhere else. Ending a session or removing a forbidden item means working out the hidden order of your password's scrambled characters, and a longer or more varied password has many more possible orders, which makes that puzzle much harder.
 - Remember your password. **You tab > Forgot password** can set a new one, but that doesn't end a running session.
 - To uninstall, end your session and clear your forbidden lists, then tap **You tab > Prepare to uninstall**, which switches device admin off. After that, uninstall it like any other app.
+- **Hard uninstall** (You tab) works any time, even during a session and without your password: a 10-minute wait, 1 minute of guided breathing, then two paragraphs of nonsense words typed exactly, 15 words and then 30, with capitals, apostrophes, ! and ? mixed in. One wrong character or space starts that paragraph over, and the app says what went wrong. Finished steps are kept if you leave and come back, until you tap **Cancel the uninstall**. It ends your session (counted as broken), clears your forbidden lists, switches device admin off and opens Android's uninstall prompt. If you back out of that prompt, Scramblock stays installed with nothing locked.
 
 ## Known limits
 
 - Tested on one Motorola phone so far. On some phones (vivo and iQOO, for example) the system may switch Accessibility off by itself, and then blocking stops working properly.
-- Safe mode and a factory reset from the recovery menu can get past it.
+- Safe mode can't be blocked, and Scramblock doesn't run in it. A factory reset from the recovery menu can't be blocked either.
+- **You tab > Rules > Block developer options** and **Block reset pages** are off by default. While they're off, USB debugging (ADB) and a factory reset from Settings can get past a session.
 - It doesn't update by itself. New versions will be posted on this page, and they install over the old one.
 
 Found a problem? Open an **Issue** on this page with your phone model and Android version.
