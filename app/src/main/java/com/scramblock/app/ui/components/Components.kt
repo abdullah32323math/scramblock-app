@@ -240,7 +240,7 @@ fun ToggleRow(title: String, subtitle: String?, checked: Boolean, enabled: Boole
 }
 
 @Composable
-fun ChoiceChip(text: String, selected: Boolean, modifier: Modifier = Modifier, compact: Boolean = false, onClick: () -> Unit) {
+fun ChoiceChip(text: String, selected: Boolean, modifier: Modifier = Modifier, compact: Boolean = false, maxLines: Int = 1, onClick: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
     Box(
         modifier
@@ -252,7 +252,7 @@ fun ChoiceChip(text: String, selected: Boolean, modifier: Modifier = Modifier, c
         contentAlignment = Alignment.Center
     ) {
         Text(text, style = if (compact) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
-            color = if (selected) Palette.Obsidian else Palette.Bone, textAlign = TextAlign.Center, maxLines = 1,
+            color = if (selected) Palette.Obsidian else Palette.Bone, textAlign = TextAlign.Center, maxLines = maxLines,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
     }
 }

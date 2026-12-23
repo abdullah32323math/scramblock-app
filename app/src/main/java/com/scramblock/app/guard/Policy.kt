@@ -32,16 +32,18 @@ object Policy {
     fun matchesInstallBlock(pkg: String, label: String?, blocks: List<InstallBlock>): Boolean =
         matchingInstallBlock(pkg, label, blocks) != null
 
-    /** The install block that [pkg] falls under, if any. */
+    /**
+     * The install block that [pkg] falls under, if any: the exact app id, or an app whose displayed name is
+     * exactly the typed name. "Facebook" never catches Messenger or Facebook Lite.
+     */
     fun matchingInstallBlock(pkg: String, label: String?, blocks: List<InstallBlock>): InstallBlock? {
         if (pkg in neverBlock) return null
-        val pkgNorm = norm(pkg)
         val labelNorm = label?.let(::norm).orEmpty()
         for (b in blocks) {
             if (b.packageName != null && b.packageName == pkg) return b
             val kw = b.keyword?.let(::norm) ?: continue
             if (kw.length < 3) continue
-            if (pkgNorm.contains(kw) || labelNorm.contains(kw)) return b
+            if (labelNorm == kw) return b
         }
         return null
     }

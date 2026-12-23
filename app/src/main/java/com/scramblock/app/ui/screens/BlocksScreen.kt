@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -93,7 +95,9 @@ import com.scramblock.app.data.Vault
 import com.scramblock.app.ui.components.PrimaryButton
 import kotlinx.coroutines.delay
 
-private enum class BlockTab(val title: String) { APPS("Apps"), SITES("Sites"), INSTALLS("Installs"), SETTINGS("Settings"), ALLOWED("Allowed") }
+private enum class BlockTab(val title: String) {
+    APPS("Block apps"), SITES("Block sites"), INSTALLS("Ban apps"), SETTINGS("Block settings"), ALLOWED("Allowed apps")
+}
 
 @Composable
 fun BlocksScreen(state: AppState, startUnlock: StartUnlock) {
@@ -102,9 +106,14 @@ fun BlocksScreen(state: AppState, startUnlock: StartUnlock) {
         Spacer(Modifier.height(18.dp))
         ScreenHeader("Blocks", "Choose your walls.")
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            BlockTab.entries.forEach { t ->
-                ChoiceChip(t.title, tab == t, Modifier.weight(1f), compact = true) { tab = t }
+        // Two rows, so every name shows in full; a name may take two lines with large system text.
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(BlockTab.entries.take(3), BlockTab.entries.drop(3)).forEach { row ->
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    row.forEach { t ->
+                        ChoiceChip(t.title, tab == t, Modifier.weight(1f).fillMaxHeight(), compact = true, maxLines = 2) { tab = t }
+                    }
+                }
             }
         }
         Spacer(Modifier.height(14.dp))
@@ -130,7 +139,7 @@ fun BlocksScreen(state: AppState, startUnlock: StartUnlock) {
 }
 
 /**
- * The permanent lists (forbidden websites, installs and Settings pages) stay hidden until the
+ * The permanent lists (Block sites, Ban apps and Block settings) stay hidden until the
  * password is typed. They close again when you leave the Blocks tab or the app goes to the background.
  */
 object ListGate {
@@ -161,7 +170,7 @@ private fun ColumnScope.ListGateScreen() {
             Spacer(Modifier.height(10.dp))
             Text("Permanent lists are locked", style = MaterialTheme.typography.titleMedium, color = Palette.Bone)
             Spacer(Modifier.height(4.dp))
-            Text("Enter your password to see, add or remove forbidden websites, installs and Settings pages.",
+            Text("Enter your password to see, add or remove your Block sites, Ban apps and Block settings lists.",
                 style = MaterialTheme.typography.bodyMedium, color = Palette.Steel)
             Spacer(Modifier.height(14.dp))
             OutlinedTextField(
@@ -299,7 +308,7 @@ private fun ColumnScope.ForbiddenSites(state: AppState, startUnlock: StartUnlock
     }
     Text(
         error ?: ("Closed at all times, in every browser, incognito tabs and in-app browsers too. " +
-            "Subdomains are included. A word blocks any address that contains it. Removing one takes the scramble twice."),
+            "A domain also covers its www, m and mobile versions, but no other subdomains. A word blocks only the site of that name, like facebook for facebook.com. Removing one takes the scramble twice."),
         style = MaterialTheme.typography.bodyMedium, color = if (error != null) Palette.Danger else Palette.Steel,
         modifier = Modifier.padding(vertical = 8.dp)
     )
@@ -315,7 +324,7 @@ private fun ColumnScope.ForbiddenSites(state: AppState, startUnlock: StartUnlock
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(b.title, style = MaterialTheme.typography.titleMedium, color = Palette.Bone)
-                        Text(if (b.domain != null) "And all its subdomains" else "Any address containing \"${b.keyword}\"",
+                        Text(if (b.domain != null) "With its www, m and mobile versions" else "The site named \"${b.keyword}\", like ${b.keyword}.com",
                             style = MaterialTheme.typography.bodyMedium, color = Palette.SteelDim)
                     }
                 }
@@ -501,7 +510,7 @@ private fun ColumnScope.SessionSites(state: AppState) {
         Spacer(Modifier.width(8.dp))
         IconButton(onClick = ::add) { Icon(Icons.Outlined.Add, "Add website", tint = Palette.Gold) }
     }
-    Text(error ?: "Blocked in Chrome, Samsung Internet, Firefox, Edge, Brave, Opera and other browsers. Subdomains are included.",
+    Text(error ?: "Blocked in Chrome, Samsung Internet, Firefox, Edge, Brave, Opera and other browsers, with its www, m and mobile versions. Blocking an app doesn't block its website: add the site here if you want that.",
         style = MaterialTheme.typography.bodyMedium, color = if (error != null) Palette.Danger else Palette.Steel,
         modifier = Modifier.padding(vertical = 8.dp))
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = 24.dp)) {
@@ -517,24 +526,12 @@ private fun ColumnScope.SessionSites(state: AppState) {
                 }
             }
         }
-        val auto = state.blockedApps.flatMap { Catalog.appSites[it].orEmpty() }.distinct().filter { it !in state.sites }
-        if (auto.isNotEmpty()) item {
-            Spacer(Modifier.height(16.dp))
-            SectionLabel("Also blocked with your apps", color = Palette.Steel)
-            Spacer(Modifier.height(8.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                auto.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = Palette.Steel,
-                    modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Palette.Slate).padding(horizontal = 10.dp, vertical = 6.dp)) }
-            }
-        }
     }
 }
 
 @Composable
 private fun ColumnScope.InstallsTab(state: AppState, startUnlock: StartUnlock) {
     val context = LocalContext.current
-    var offerSites by remember { mutableStateOf<List<String>?>(null) }
-    var offerFor by remember { mutableStateOf("") }
     var input by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     fun add() {
@@ -550,30 +547,6 @@ private fun ColumnScope.InstallsTab(state: AppState, startUnlock: StartUnlock) {
         if (block == null) { error = "Paste a Play Store link, an app id, or a name of at least 3 letters."; return }
         Store.update { s -> s.copy(installBlocks = s.installBlocks + block) }
         input = ""; error = null
-        // Offer to forbid the app's websites too, so its web version can't stand in for it.
-        val known = Store.current.siteBlocks.mapNotNull { it.domain }.toSet()
-        offerSites = Catalog.sitesFor(block.packageName, block.label ?: block.keyword).filter { it !in known }
-            .takeIf { it.isNotEmpty() }
-        offerFor = block.title
-    }
-    offerSites?.let { sites ->
-        AlertDialog(
-            onDismissRequest = { offerSites = null },
-            containerColor = Palette.Graphite,
-            title = { Text("Forbid its websites too?", color = Palette.Bone) },
-            text = {
-                Text("$offerFor can also be used in a browser. Forbid ${sites.joinToString(", ")} at all times? " +
-                    "Removing them later takes the scramble twice.", color = Palette.Steel)
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    val now = TrustedClock.now()
-                    Store.update { s -> s.copy(siteBlocks = s.siteBlocks + sites.map { SiteBlock(Store.newId(), it, null, now) }) }
-                    offerSites = null
-                }) { Text("Forbid them", color = Palette.Danger) }
-            },
-            dismissButton = { TextButton(onClick = { offerSites = null }) { Text("Not now", color = Palette.Steel) } },
-        )
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { SearchField(input, { input = it; error = null }, "Link, app id or name (e.g. PUBG)") }
@@ -581,7 +554,7 @@ private fun ColumnScope.InstallsTab(state: AppState, startUnlock: StartUnlock) {
         IconButton(onClick = ::add) { Icon(Icons.Outlined.Add, "Add install block", tint = Palette.Gold) }
     }
     Text(
-        error ?: "A forbidden app can still be installed, from the Play Store or anywhere else, but it never opens. " +
+        error ?: "A forbidden app can still be installed, from the Play Store or anywhere else, but it never opens. A link or app id blocks only that app. A typed name blocks only an app with exactly that name, so Facebook leaves Messenger and Facebook Lite alone. " +
             "Tip: in the Play Store, open the app, tap Share and pick Scramblock.",
         style = MaterialTheme.typography.bodyMedium, color = if (error != null) Palette.Danger else Palette.Steel,
         modifier = Modifier.padding(vertical = 8.dp)
@@ -601,7 +574,7 @@ private fun ColumnScope.InstallsTab(state: AppState, startUnlock: StartUnlock) {
                         Text(
                             when {
                                 b.packageName != null -> b.packageName
-                                else -> "Any app whose name or id contains \"${b.keyword}\""
+                                else -> "The app named \"${b.keyword}\" (exact name)"
                             },
                             style = MaterialTheme.typography.bodyMedium, color = Palette.SteelDim
                         )

@@ -22,6 +22,22 @@ object Store {
         _state.value = raw?.let {
             try { AppState.fromJson(JSONObject(it)) } catch (_: Exception) { AppState() }
         } ?: AppState()
+        dropAddedSitesOnce()
+    }
+
+    /**
+     * Older versions added an app's websites to a session by themselves (Facebook -> facebook.com). Once, after
+     * updating, take those out of a running session unless the user listed them too.
+     */
+    private fun dropAddedSitesOnce() {
+        if (prefs.getBoolean("exactSites", false)) return
+        val s = _state.value
+        val session = s.session
+        if (session != null) {
+            val added = session.blocked.flatMap { Catalog.appSites[it].orEmpty() }.toSet() - s.sites
+            if (added.any { it in session.sites }) update { it.copy(session = session.copy(sites = session.sites - added)) }
+        }
+        prefs.edit().putBoolean("exactSites", true).apply()
     }
 
     val current: AppState get() = _state.value

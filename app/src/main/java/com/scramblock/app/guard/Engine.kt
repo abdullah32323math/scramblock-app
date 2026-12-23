@@ -43,7 +43,7 @@ object Engine {
     }
 
     private fun buildSession(s: AppState, start: Long, end: Long, mode: SessionMode, scheduleId: String?): Session {
-        val mappedSites = s.blockedApps.flatMap { Catalog.appSites[it].orEmpty() }
+        // Only the sites the user listed: blocking an app adds no websites by itself.
         return Session(
             id = Store.newId(),
             mode = mode,
@@ -51,7 +51,7 @@ object Engine {
             endAt = end,
             blocked = s.blockedApps,
             allowed = s.allowedApps,
-            sites = s.sites + mappedSites,
+            sites = s.sites,
             blockPlayStore = s.settings.blockPlayStoreInSession,
             scheduleId = scheduleId,
         )
@@ -61,8 +61,7 @@ object Engine {
     fun strengthen(addApps: Set<String> = emptySet(), addSites: Set<String> = emptySet()) {
         Store.update { s ->
             val cur = s.session ?: return@update s
-            val mapped = addApps.flatMap { Catalog.appSites[it].orEmpty() }
-            s.copy(session = cur.copy(blocked = cur.blocked + addApps, sites = cur.sites + addSites + mapped))
+            s.copy(session = cur.copy(blocked = cur.blocked + addApps, sites = cur.sites + addSites))
         }
     }
 

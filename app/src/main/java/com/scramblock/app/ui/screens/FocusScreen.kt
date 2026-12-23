@@ -163,7 +163,7 @@ private fun IdleSession(state: AppState) {
     var mode by rememberSaveable { mutableStateOf(state.settings.defaultMode) }
     var confirm by remember { mutableStateOf(false) }
 
-    val sites = (state.sites + state.blockedApps.flatMap { Catalog.appSites[it].orEmpty() }).size
+    val sites = state.sites.size
     val nothingToBlock = mode == SessionMode.APPS && state.blockedApps.isEmpty() && state.sites.isEmpty()
 
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {

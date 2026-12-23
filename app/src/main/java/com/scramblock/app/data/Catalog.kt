@@ -138,9 +138,35 @@ object Catalog {
         return h.takeIf { it.contains('.') && it.length >= 4 && it.all { c -> c.isLetterOrDigit() || c == '.' || c == '-' } }
     }
 
-    /** True if [host] is [domain] or one of its subdomains. */
-    fun hostMatches(host: String, domain: String): Boolean =
-        host == domain || host.endsWith(".$domain")
+    /** Prefixes that are the same site as the bare domain. */
+    private val samePrefixes = listOf("www.", "m.", "mobile.")
+
+    /** True if [host] is [domain] itself or its www, m or mobile version. Other subdomains don't count. */
+    fun hostMatches(host: String, domain: String): Boolean {
+        val h = host.lowercase().trimEnd('.')
+        val d = domain.lowercase().trimEnd('.')
+        return h == d || samePrefixes.any { h == it + d }
+    }
+
+    /** Endings that come in two parts, like example.co.uk or example.com.bd. */
+    private val secondLevel = setOf("co", "com", "net", "org", "ac", "gov", "edu", "or", "ne", "go")
+
+    /**
+     * True if [host]'s own name is exactly [word]: "facebook" matches facebook.com, www.facebook.com,
+     * m.facebook.com and facebook.co.uk, but not notfacebook.com, facebook.example.com or an address
+     * that merely contains the word.
+     */
+    fun siteNameIs(host: String, word: String): Boolean {
+        var h = host.lowercase().trimEnd('.')
+        samePrefixes.firstOrNull { h.startsWith(it) }?.let { h = h.removePrefix(it) }
+        val parts = h.split('.')
+        val name = when {
+            parts.size == 2 -> parts[0]
+            parts.size == 3 && parts[1] in secondLevel && parts[2].length == 2 -> parts[0]
+            else -> return false
+        }
+        return name.isNotEmpty() && name == word.lowercase().filter { it.isLetterOrDigit() || it == '-' }
+    }
 
     /** Pull a host out of what an address bar shows ("instagram.com/reels", "https://m.youtube.com/..."). */
     fun hostFromAddressBar(text: String): String? {

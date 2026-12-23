@@ -14,8 +14,14 @@ The source code is on this page too, so you can read it and check what the app d
 
 - **Focus sessions:** pick the apps and websites to block, or lock the whole phone except the apps you allow, then set a time.
 - **Schedules:** sessions that start by themselves on the days and times you choose.
-- **Forbidden lists:** apps, websites and Settings pages that stay closed all the time, even if you reinstall the app. Removing one takes the password puzzle below twice, and for an app you also type 6 nonsense words exactly. There's also 1 emergency removal per 30 days for each list.
+- **Forbidden lists:** apps (Blocks > **Ban apps**), websites (**Block sites**) and Settings pages (**Block settings**) that stay closed all the time, even if you reinstall the app. Removing one takes the password puzzle below twice, and for an app you also type 6 nonsense words exactly. There's also 1 emergency removal per 30 days for each list.
 - **Insights:** line charts of your screen time, focused minutes and urges blocked for the last 7 days, and your most used apps. An app's time stays even after you uninstall it.
+
+**Only what you name is blocked:**
+
+- A Play Store link or app id blocks that one app. A typed name blocks only an app with exactly that name, so banning Facebook leaves Messenger and Facebook Lite alone.
+- A website covers itself and its www, m and mobile versions, but no other subdomains. A typed word blocks only the site of that name, like facebook for facebook.com.
+- Blocking an app doesn't block its website. Add the site too if you want that.
 
 To end a session early you go through:
 
@@ -58,7 +64,7 @@ Google recommends keeping Play Protect on, because it protects you from harmful 
 To check that your file is the original, its SHA-256 is:
 
 ```
-8682e0637b65f806ba835bd1e41f0f52e62360e4c8c1e8a5dae32c00aa2303c6
+90c7cc85d9cda88f33d86f72fb6d1c1d4aa4b9e276639d0f149a3999006e84a3
 ```
 
 ## Why it needs each permission

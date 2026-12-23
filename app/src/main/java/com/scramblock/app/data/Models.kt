@@ -40,8 +40,10 @@ data class Session(
     }
 }
 
-/** An app that must never be installed. Matched by exact package name, or by a keyword in its name or package. */
-/** A website forbidden at all times: a domain (subdomains included) or a word anywhere in the address. */
+/**
+ * A website forbidden at all times: a domain (with its www, m and mobile versions, no other subdomains),
+ * or a word that is the site's whole name (see [Catalog.siteNameIs]).
+ */
 data class SiteBlock(
     val id: String,
     val domain: String?,
@@ -50,10 +52,11 @@ data class SiteBlock(
 ) {
     val title: String get() = domain ?: keyword ?: "Unknown site"
 
-    /** [host] is the address bar's host, [full] its whole lowercased text. */
+    /** [host] is the address bar's host. [full] (its whole text) is no longer used: a word must be the site's name. */
+    @Suppress("UNUSED_PARAMETER")
     fun matches(host: String, full: String): Boolean =
-        (domain != null && (host == domain || host.endsWith(".$domain"))) ||
-            (keyword != null && keyword.length >= 3 && full.contains(keyword.lowercase()))
+        (domain != null && Catalog.hostMatches(host, domain)) ||
+            (keyword != null && keyword.length >= 3 && Catalog.siteNameIs(host, keyword))
 
     fun toJson(): JSONObject = JSONObject().put("id", id)
         .put("domain", domain ?: JSONObject.NULL)
@@ -94,6 +97,10 @@ data class SettingsBlock(
     }
 }
 
+/**
+ * An app that must never be used. A link or app id matches that exact package only. A typed name matches
+ * only an app whose displayed name is that name (capitals, spaces and punctuation ignored), never its package.
+ */
 data class InstallBlock(
     val id: String,
     val packageName: String?,
