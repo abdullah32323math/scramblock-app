@@ -17,7 +17,7 @@ android {
         applicationId = "com.scramblock.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
+        versionCode = 11
         versionName = "1.0"
     }
 

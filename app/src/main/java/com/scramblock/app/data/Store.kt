@@ -98,7 +98,7 @@ object Store {
         return if (log.size >= EASY_RESETS_PER_MONTH) log[log.size - EASY_RESETS_PER_MONTH] + 30L * 24 * 3600 * 1000 else null
     }
 
-    const val EASY_RESETS_PER_MONTH = 2
+    const val EASY_RESETS_PER_MONTH = 1
     /** Long password reset wait: 30 minutes. */
     const val RESET_WAIT_MS = 30L * 60 * 1000
     private val resetWaitMinutes get() = RESET_WAIT_MS / 60_000

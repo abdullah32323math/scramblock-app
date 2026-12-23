@@ -155,6 +155,8 @@ fun ProfileScreen(state: AppState) {
         SectionLabel("Account")
         Spacer(Modifier.height(10.dp))
         GhostButton("Change password", Modifier.fillMaxWidth(), enabled = !inSession) { changePw = true }
+        if (!inSession) Text("Changing it takes 45 seconds of breathing, then your current password in the one real box of ten moving boxes.",
+            style = MaterialTheme.typography.bodyMedium, color = Palette.SteelDim, modifier = Modifier.padding(top = 6.dp))
         Spacer(Modifier.height(10.dp))
         GhostButton(if (state.resetWaitStart != null) "Continue password reset" else "Forgot password",
             Modifier.fillMaxWidth(), color = Palette.Gold) { forgotPw = true }
@@ -215,14 +217,10 @@ fun ProfileScreen(state: AppState) {
 
     if (changePw) {
         Dialog(onDismissRequest = { changePw = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Backdrop {
-                Box(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp)) {
-                    PasswordSetup(onDone = {
-                        changePw = false
-                        Toast.makeText(context, "Password changed.", Toast.LENGTH_SHORT).show()
-                    }, title = "New key.", requireCurrent = true)
-                }
-            }
+            com.scramblock.app.unlock.ChangePasswordFlow(onClose = { changed ->
+                changePw = false
+                if (changed) Toast.makeText(context, "Password changed.", Toast.LENGTH_SHORT).show()
+            })
         }
     }
 

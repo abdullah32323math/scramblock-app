@@ -64,7 +64,7 @@ Google recommends keeping Play Protect on, because it protects you from harmful 
 To check that your file is the original, its SHA-256 is:
 
 ```
-90c7cc85d9cda88f33d86f72fb6d1c1d4aa4b9e276639d0f149a3999006e84a3
+d291204edc94e4b544c860b8ee0985054536479629ba8a7fe9f4b5b9d87ff59d
 ```
 
 ## Why it needs each permission
@@ -92,7 +92,7 @@ The hard uninstall and removing a forbidden app ask you to type nonsense text ex
 
 - Start with a short session, so you learn how it works before you rely on it.
 - Keep your password short and simple, and don't use one you use anywhere else. Ending a session or removing a forbidden item means working out the hidden order of your password's scrambled characters, and a longer or more varied password has many more possible orders, which makes that puzzle much harder.
-- Remember your password. **You tab > Forgot password** can set a new one, but that doesn't end a running session.
+- Remember your password. **You tab > Change password** works outside a session and takes 45 seconds of breathing, then your current password in the one real box of the ten moving boxes. **You tab > Forgot password** works any time, even during a session: a quick reset once every 30 days, or a long reset with a 30-minute wait. A new password never ends a running session.
 - To uninstall, end your session and clear your forbidden lists, then tap **You tab > Prepare to uninstall**, which switches device admin off. After that, uninstall it like any other app.
 - **Hard uninstall** (You tab) works any time, even during a session and without your password: a 10-minute wait, 1 minute of guided breathing, then two paragraphs of nonsense words typed exactly, 15 words and then 30, with capitals, apostrophes, ! and ? mixed in. One wrong character or space starts that paragraph over, and the app says what went wrong. Finished steps are kept if you leave and come back, until you tap **Cancel the uninstall**. It ends your session (counted as broken), clears your forbidden lists, switches device admin off and opens Android's uninstall prompt. If you back out of that prompt, Scramblock stays installed with nothing locked.
 

@@ -96,7 +96,7 @@ private enum class ResetStep { Choose, EasyConfirm, Warning, Breathing, Waiting,
 
 /**
  * Forgot password. Two ways:
- * - Easy: 2 per rolling 30 days. Confirm once, set a new password.
+ * - Easy: 1 per rolling 30 days ([Store.EASY_RESETS_PER_MONTH]). Confirm once, set a new password.
  * - Long: any time. Warning, 45 s of breathing, a [Store.RESET_WAIT_MS] wait that survives restarts and clock changes,
  *   typing a fresh [newResetText] passage by hand, then a new password.
  * A new password never ends a running session.
@@ -158,7 +158,7 @@ private fun ChooseStep(onEasy: () -> Unit, onLong: () -> Unit, onCancel: () -> U
         Panel(Modifier.fillMaxWidth()) {
             Text("Quick reset", style = MaterialTheme.typography.titleLarge, color = Palette.Bone)
             Spacer(Modifier.height(4.dp))
-            Text("Confirm once and set a new password. $left of 2 left in the last 30 days.",
+            Text("Confirm once and set a new password. You get 1 every 30 days" + (if (left > 0) ", and it's available now." else ", and you've used it."),
                 style = MaterialTheme.typography.bodyMedium, color = Palette.Steel)
             if (left == 0) Store.nextEasyResetAt()?.let {
                 Text("Next one returns ${formatLocalTime(it - TrustedClock.now() + System.currentTimeMillis())}.",
@@ -188,7 +188,7 @@ private fun EasyConfirmStep(onContinue: () -> Unit, onCancel: () -> Unit) {
         Spacer(Modifier.weight(1f))
         Text("Use a quick reset?", style = MaterialTheme.typography.displayMedium, color = Palette.Bone, textAlign = TextAlign.Center)
         Spacer(Modifier.height(16.dp))
-        Text("This uses one of your 2 quick resets for the next 30 days. Any running session stays locked.",
+        Text("This uses your one quick reset for the next 30 days. Any running session stays locked.",
             style = MaterialTheme.typography.bodyLarge, color = Palette.Steel, textAlign = TextAlign.Center)
         Spacer(Modifier.weight(1f))
         PrimaryButton("Not now", Modifier.fillMaxWidth(), onClick = onCancel)
