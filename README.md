@@ -8,7 +8,7 @@ Version 1.0 · Android 8 and newer · free · no ads · no internet permission
 
 **Download:** open [Scramblock.apk](Scramblock.apk) and tap the download icon (or **View raw** on a phone).
 
-This page holds the app only. The source code is private.
+The source code is on this page too, so you can read it and check what the app does. See [Source code](#source-code).
 
 ## What it does
 
@@ -96,5 +96,21 @@ The hard uninstall and removing a forbidden app ask you to type nonsense text ex
 - Safe mode can't be blocked, and Scramblock doesn't run in it. A factory reset from the recovery menu can't be blocked either.
 - **You tab > Rules > Block developer options** and **Block reset pages** are off by default. While they're off, USB debugging (ADB) and a factory reset from Settings can get past a session.
 - It doesn't update by itself. New versions will be posted on this page, and they install over the old one.
+
+## Source code
+
+The code that Scramblock 1.0 (`Scramblock.apk` above) was built from is in this repository, so anyone can read it and check that the app is safe to use. It is **not** open source: all rights are reserved, and no license is given to copy, change, reuse or publish it.
+
+Good places to start checking:
+
+- [`app/src/main/AndroidManifest.xml`](app/src/main/AndroidManifest.xml): every permission the app asks for. There is no internet permission.
+- [`app/src/main/res/xml/accessibility_service_config.xml`](app/src/main/res/xml/accessibility_service_config.xml) and [`guard/GuardAccessibilityService.kt`](app/src/main/java/com/scramblock/app/guard/GuardAccessibilityService.kt): what the Accessibility service listens to. [`guard/Policy.kt`](app/src/main/java/com/scramblock/app/guard/Policy.kt) decides what gets closed.
+- [`res/xml/device_admin.xml`](app/src/main/res/xml/device_admin.xml) and [`admin/`](app/src/main/java/com/scramblock/app/admin): the device admin powers it uses.
+- [`data/Vault.kt`](app/src/main/java/com/scramblock/app/data/Vault.kt): how your password is kept. A salted hash checks what you type, and a copy encrypted with a key held in Android's Keystore lets the unlock puzzle scramble your real characters.
+- [`data/UsageInsights.kt`](app/src/main/java/com/scramblock/app/data/UsageInsights.kt) and [`data/UsageHistory.kt`](app/src/main/java/com/scramblock/app/data/UsageHistory.kt): what screen time it reads and stores on the phone.
+
+Reading the code doesn't by itself prove that `Scramblock.apk` was built from it. The APK is signed with a private key, so a build of your own won't have the same SHA-256. When this code was built again from scratch on GitHub's build servers, every file inside the APK apart from the signature matched the published `Scramblock.apk`.
+
+To build it yourself: install Android Studio or JDK 17 with the Android SDK, then run `./gradlew assembleRelease` (Windows: `gradlew.bat assembleRelease`).
 
 Found a problem? Open an **Issue** on this page with your phone model and Android version.

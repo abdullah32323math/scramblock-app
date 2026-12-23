@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian">#FF07090D</color>
+    <color name="gold">#FFE9B949</color>
+    <color name="icon_bg_top">#FF151B24</color>
+    <color name="icon_bg_bottom">#FF05070A</color>
+</resources>

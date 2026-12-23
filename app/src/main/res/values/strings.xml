@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Change this one line to rename the app everywhere. -->
+    <string name="app_name">Scramblock</string>
+    <string name="share_label">Forbid installing with Scramblock</string>
+    <string name="accessibility_description">Scramblock uses this to see which app or website is on screen, so it can close the ones you chose to block, and to close the few Settings pages that could switch Scramblock off while something is blocked. It does not store or send your messages, typing or any other content, and it has no internet access.</string>
+    <string name="admin_explanation">While this is on, Scramblock can\'t be uninstalled. It stays on while a session, a forbidden app or a forbidden website is active, so your commitment holds.</string>
+    <string name="channel_guard">Protection status</string>
+    <string name="channel_alerts">Alerts</string>
+    <string name="notif_session_title">Session locked in</string>
+    <string name="notif_session_text">%1$s left. Stay the course.</string>
+    <string name="notif_session_text_live">Stay the course.</string>
+    <string name="notif_idle_title">Scramblock is standing guard</string>
+    <string name="notif_idle_text">No session running. Forbidden apps and websites stay blocked.</string>
+    <string name="notif_done_title">Session complete</string>
+    <string name="notif_done_text">You held the line for %1$s. Streak updated.</string>
+    <string name="notif_protection_off_title">Protection is off</string>
+    <string name="notif_protection_off_text">A permission Scramblock needs was switched off, so your blocks are not enforced. Open Scramblock to turn it back on.</string>
+    <string name="notif_install_blocked_title">Forbidden app installed</string>
+    <string name="notif_install_blocked_text">%1$s is on your forbidden list. It can\'t be opened. You can uninstall it.</string>
+    <string name="toast_protected">Scramblock keeps this page closed while something is blocked</string>
+    <string name="toast_forbidden_settings">This Settings page is on your forbidden list</string>
+    <string name="toast_forbidden_listing">This app is on your forbidden list</string>
+</resources>
